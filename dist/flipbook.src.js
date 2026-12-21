@@ -372,10 +372,10 @@ document.querySelectorAll('a[type="button"]').forEach(a => {
 
   // ── 24 · use cases rotate on their own; the green line under the active tab is the timer ──
   const S24 = [
-    { img: 'img/s24-c1.jpg', alt: 'A woman works on a laptop in a busy warehouse office', q: 'Orders run late. Tell the <br>customer, rebook the <br>pickup.' },
-    { img: 'img/s24-c2.jpg', alt: 'A shopper checks her phone in a busy store', q: 'A shopper’s points go <br>missing. Trace them, <br>restore them.' },
-    { img: 'img/s24-c3.jpg', alt: 'A man checks a paper invoice at his laptop', q: 'Invoices miss their <br>purchase orders. Flag the <br>gap, route the fix.' },
-    { img: 'img/s24-c4.jpg', alt: 'A smiling man takes a photo of a parcel with his phone', q: 'A claim arrives with a <br>photo. Check cover, <br>approve the swap.' }
+    { img: 'https://s3.amazonaws.com/webflow-prod-assets/6ac881348bdbc489f07aafe8/6b28c0c79de7fd2b77422886_s24-c1.jpg', alt: 'A woman works on a laptop in a busy warehouse office', q: 'Orders run late. Tell the <br>customer, rebook the <br>pickup.' },
+    { img: 'https://s3.amazonaws.com/webflow-prod-assets/6ac881348bdbc489f07aafe8/6b28c0c58a8dbe172346acd1_s24-c2.jpg', alt: 'A shopper checks her phone in a busy store', q: 'A shopper’s points go <br>missing. Trace them, <br>restore them.' },
+    { img: 'https://s3.amazonaws.com/webflow-prod-assets/6ac881348bdbc489f07aafe8/6b28c0c6ae4c726a81d2729e_s24-c3.jpg', alt: 'A man checks a paper invoice at his laptop', q: 'Invoices miss their <br>purchase orders. Flag the <br>gap, route the fix.' },
+    { img: 'https://s3.amazonaws.com/webflow-prod-assets/6ac881348bdbc489f07aafe8/6b28c0c79bfdc3831d99ef2c_s24-c4.jpg', alt: 'A smiling man takes a photo of a parcel with his phone', q: 'A claim arrives with a <br>photo. Check cover, <br>approve the swap.' }
   ];
   const s24Tabs = [...document.querySelectorAll('#s24Tabs button')], s24Card = $('s24Card');
   let s24i = 0, s24Timer = null, s24Bar = null, s24Hold = false;
