@@ -1,3 +1,15 @@
+// Restore real buttons. Webflow stores each source button as a link with type="button".
+document.querySelectorAll('a[type="button"]').forEach(a => {
+  const b = document.createElement('button');
+  [...a.attributes].forEach(({ name, value }) => {
+    if (name === 'href' || name === 'type') return;
+    b.setAttribute(name, value);
+  });
+  b.type = 'button';
+  b.classList.remove('w-inline-block');
+  while (a.firstChild) b.appendChild(a.firstChild);
+  a.replaceWith(b);
+});
 
 (() => {
   const pages = [...document.querySelectorAll('.page')];
@@ -43,7 +55,7 @@
   };
 
   const settle = () => {
-    pages.forEach((p, i) => { p.classList.toggle('on', i === cur); p.style.zIndex = ''; });
+    pages.forEach((p, i) => { p.classList.toggle('fb-on', i === cur); p.style.zIndex = ''; });
     busy = false; want = cur; sync(); setLabel(pages[cur].dataset.label, false);
     setMode(agSolidNow() ? 'light' : (pages[cur].dataset.mode || 'dark'));
     if (typeof inkCut === 'function') inkCut();
@@ -124,7 +136,7 @@
   const finish = (from, to, anims, after) => {
     Promise.all(anims.map(a => a.finished.catch(() => {}))).then(() => {
       anims.forEach(a => a.cancel());
-      from.classList.remove('on'); from.style.zIndex = '';
+      from.classList.remove('fb-on'); from.style.zIndex = '';
       to.style.zIndex = '';
       if (after) after();
       busy = false;
@@ -330,7 +342,7 @@
   const s23Pitch = () => { const c = s23Track.children; return c.length > 1 ? c[1].offsetLeft - c[0].offsetLeft : 0; };
   const s23Set = (i, instant) => {
     s23i = Math.max(0, Math.min(s23Bars.length - 1, i));
-    s23Bars.forEach((b, k) => { b.classList.toggle('on', k === s23i); b.setAttribute('aria-selected', k === s23i); });
+    s23Bars.forEach((b, k) => { b.classList.toggle('fb-on', k === s23i); b.setAttribute('aria-selected', k === s23i); });
     const st = stage.getBoundingClientRect(), s = st.height / 955, last = s23Track.lastElementChild;
     const maxShift = Math.max(0, s23Track.offsetLeft + last.offsetLeft + last.offsetWidth - (st.width - 32 * s));   // the last card stops at the frame's right edge
     s23x = -Math.min(s23i * s23Pitch(), maxShift);
@@ -371,7 +383,7 @@
   const s24Show = (i, instant) => {
     if (i === s24i && !instant) return;
     const prev = s24i; s24i = i;
-    s24Tabs.forEach((b, k) => { b.classList.toggle('on', k === i); b.setAttribute('aria-selected', k === i); });
+    s24Tabs.forEach((b, k) => { b.classList.toggle('fb-on', k === i); b.setAttribute('aria-selected', k === i); });
     const d = S24[i], ph = s24Card.querySelector('.s24-ph'), q = s24Card.querySelector('.s24-q');
     if (instant || reduce) { ph.querySelector('img').src = d.img; q.innerHTML = d.q; return; }
     const dir = i > prev ? 1 : -1;
@@ -770,7 +782,7 @@
     cur = n; sync();
     if (reduce) { settle(); return; }
     busy = true;
-    from.classList.add('on'); to.classList.add('on');
+    from.classList.add('fb-on'); to.classList.add('fb-on');
     setLabel(to.dataset.label, true);
     const anims = [];
     const clearLines = () => [...lines(from), ...lines(to)].forEach(p => p.style.strokeDasharray = '');
@@ -1212,7 +1224,7 @@
   const ease3 = (ms, fn) => new Promise(res => { const t0 = performance.now(); const f = t => { const k = Math.min(1, (t - t0) / ms); fn(1 - Math.pow(1 - k, 3)); k < 1 ? requestAnimationFrame(f) : res(); }; requestAnimationFrame(f); });
   const nums = el => [...el.querySelectorAll('[data-to]')];
   const setNums = (el, e) => nums(el).forEach(n => { const v = n.dataset.to.split(',').map(x => Math.round(+x * e)); n.textContent = v.length > 1 ? v.join('–') + '%' : v[0]; });
-  const ON = el => el.classList.add('on'), OFF = el => el.classList.remove('on');
+  const ON = el => el.classList.add('fb-on'), OFF = el => el.classList.remove('fb-on');
   // each kind: reset (start state), play (one pass), all (finished state, for reduced motion)
   const PLAY = {
     chat: {
@@ -1222,7 +1234,7 @@
         const mid = (a.offsetTop + b.offsetTop + b.offsetHeight) / 2;
         el.style.transform = `translateY(${el.parentElement.clientHeight / 2 - el.offsetTop - mid}px)`;
       },
-      reset: el => { el.querySelectorAll('.cb').forEach(b => b.classList.remove('on', 'gone')); PLAY.chat.centre(el, 0, 0); },
+      reset: el => { el.querySelectorAll('.cb').forEach(b => b.classList.remove('fb-on', 'gone')); PLAY.chat.centre(el, 0, 0); },
       play: async (el, alive) => {
         const bs = [...el.querySelectorAll('.cb')];
         for (let i = 0; i < bs.length; i++) {
@@ -1230,7 +1242,7 @@
           if (i >= 2) bs[i - 2].classList.add('gone');
           PLAY.chat.centre(el, Math.max(0, i - 1), i);
           ON(bs[i]);
-          await wait(bs[i].classList.contains('a') ? 1250 : 950);
+          await wait(bs[i].classList.contains('fb-a') ? 1250 : 950);
         }
       },
       all: el => { const bs = [...el.querySelectorAll('.cb')], n = bs.length; bs.forEach((b, i) => { ON(b); b.classList.toggle('gone', i < n - 2); }); PLAY.chat.centre(el, Math.max(0, n - 2), n - 1); },
@@ -1247,7 +1259,7 @@
       all: ON, hold: 2600
     },
     ps: {
-      reset: el => { el.classList.remove('typing', 'sent', 'k1', 'k2', 'k3'); el.querySelector('.ty').textContent = ''; el.querySelectorAll('.row, .f, .ok, .bb').forEach(x => x.classList.remove('on')); },
+      reset: el => { el.classList.remove('typing', 'sent', 'k1', 'k2', 'k3'); el.querySelector('.ty').textContent = ''; el.querySelectorAll('.row, .f, .ok, .bb').forEach(x => x.classList.remove('fb-on')); },
       play: async (el, alive) => {
         const ty = el.querySelector('.ty'), p = ty.parentElement, msg = 'Click-and-collect orders run late. Tell the customer, rebook the pickup.';
         await wait(1600); if (!alive()) return;
@@ -1258,14 +1270,14 @@
         el.classList.add('sent'); await wait(260); el.classList.add('k1');
         await wait(2200); if (!alive()) return;
         el.classList.remove('k1'); await wait(300); el.classList.add('k2');
-        for (const r of el.querySelectorAll('.p-brief .row')) { await wait(380); if (!alive()) return; r.classList.add('on'); }
-        await wait(380); el.querySelector('.p-brief .f').classList.add('on');
-        await wait(900); if (!alive()) return; el.querySelector('.p-brief .ok').classList.add('on');
+        for (const r of el.querySelectorAll('.p-brief .row')) { await wait(380); if (!alive()) return; r.classList.add('fb-on'); }
+        await wait(380); el.querySelector('.p-brief .f').classList.add('fb-on');
+        await wait(900); if (!alive()) return; el.querySelector('.p-brief .ok').classList.add('fb-on');
         await wait(1400); if (!alive()) return;
         el.classList.remove('k2'); await wait(300); el.classList.add('k3');
-        for (const b of el.querySelectorAll('.p-live .bb')) { await wait(b.classList.contains('u') ? 900 : 650); if (!alive()) return; b.classList.add('on'); }
+        for (const b of el.querySelectorAll('.p-live .bb')) { await wait(b.classList.contains('u') ? 900 : 650); if (!alive()) return; b.classList.add('fb-on'); }
       },
-      all: el => { el.classList.add('sent', 'k3'); el.querySelectorAll('.bb').forEach(b => b.classList.add('on')); }, hold: 2600
+      all: el => { el.classList.add('sent', 'k3'); el.querySelectorAll('.bb').forEach(b => b.classList.add('fb-on')); }, hold: 2600
     },
     prog: { reset: OFF, play: async el => { ON(el); await wait(1200); }, all: ON, hold: 2200 },
     gap:  { reset: OFF, play: async el => { ON(el); await wait(1700); }, all: ON, hold: 2600 },
