@@ -1364,4 +1364,18 @@ document.querySelectorAll('a[type="button"]').forEach(a => {
   };
   addEventListener('hashchange', fromHash);
   fromHash();
+
+  // Agent slides 10 to 19: back to top control. Glides the slide down and locks scrolling again.
+  ['ag1Scroll', 'ag2Scroll', 'a3Scroll', 'a4Scroll', 'a5Scroll', 'a6Scroll', 'a7Scroll', 'a8Scroll', 'a9Scroll', 'a10Scroll'].forEach((id) => {
+    const sc = document.getElementById(id);
+    const up = sc && sc.parentElement.querySelector('.fb-up');
+    if (!up) return;
+    const sync = () => up.classList.toggle('is-show', sc.classList.contains('is-open') && sc.scrollTop > 120);
+    sc.addEventListener('scroll', sync, { passive: true });
+    up.addEventListener('click', async () => {
+      up.classList.remove('is-show');
+      await glide(sc, 0, 1000);
+      sc.classList.remove('is-open');
+    });
+  });
 })();
