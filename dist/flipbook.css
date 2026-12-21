@@ -2106,3 +2106,8 @@ html .stage [data-fb="384"][data-fb="384"]{top:calc(147 * var(--s))}
 .fb-up.is-show { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
 .fb-up:hover, .fb-up:focus-visible { background: #EDEBE6; outline: none; }
 .fb-up svg { width: calc(16 * var(--s)); height: calc(10 * var(--s)); }
+
+/* Webflow site tag styles set p, strong and em to dark text and the body to weight 300.
+   Restore the source values on the stage so inherited text stays white. */
+.stage { color: #FFFFFF; font-family: 'Inter Tight', sans-serif; font-weight: 400; line-height: normal; }
+:where(.stage) :is(p, strong, em) { color: inherit; }
