@@ -877,9 +877,7 @@ document.querySelectorAll('a[type="button"]').forEach(a => {
     ag1Busy = true;
     const s = stage.getBoundingClientRect().height / 955;
     ag1Sc.classList.add('is-open');
-    await glide(ag1Sc, 230 * s, 1100);
-    await new Promise(r => setTimeout(r, 450));
-    await glide(ag1Sc, 0, 950);
+    await glide(ag1Sc, 929 * s, 1300);
     ag1Busy = false;
   };
   document.addEventListener('click', (e) => {
@@ -902,9 +900,7 @@ document.querySelectorAll('a[type="button"]').forEach(a => {
     ag2Busy = true;
     const s = stage.getBoundingClientRect().height / 955;
     ag2Sc.classList.add('is-open');
-    await glide(ag2Sc, 230 * s, 1100);
-    await new Promise(r => setTimeout(r, 450));
-    await glide(ag2Sc, 0, 950);
+    await glide(ag2Sc, 929 * s, 1300);
     ag2Busy = false;
   };
   document.addEventListener('click', (e) => {
@@ -928,9 +924,7 @@ document.querySelectorAll('a[type="button"]').forEach(a => {
     a3Busy = true;
     const s = stage.getBoundingClientRect().height / 955;
     a3Sc.classList.add('is-open');
-    await glide(a3Sc, 230 * s, 1100);
-    await new Promise(r => setTimeout(r, 450));
-    await glide(a3Sc, 0, 950);
+    await glide(a3Sc, 929 * s, 1300);
     a3Busy = false;
   };
   document.addEventListener('click', (e) => {
@@ -954,9 +948,7 @@ document.querySelectorAll('a[type="button"]').forEach(a => {
     a4Busy = true;
     const s = stage.getBoundingClientRect().height / 955;
     a4Sc.classList.add('is-open');
-    await glide(a4Sc, 230 * s, 1100);
-    await new Promise(r => setTimeout(r, 450));
-    await glide(a4Sc, 0, 950);
+    await glide(a4Sc, 929 * s, 1300);
     a4Busy = false;
   };
   document.addEventListener('click', (e) => {
@@ -980,9 +972,7 @@ document.querySelectorAll('a[type="button"]').forEach(a => {
     a5Busy = true;
     const s = stage.getBoundingClientRect().height / 955;
     a5Sc.classList.add('is-open');
-    await glide(a5Sc, 230 * s, 1100);
-    await new Promise(r => setTimeout(r, 450));
-    await glide(a5Sc, 0, 950);
+    await glide(a5Sc, 929 * s, 1300);
     a5Busy = false;
   };
   document.addEventListener('click', (e) => {
@@ -1006,9 +996,7 @@ document.querySelectorAll('a[type="button"]').forEach(a => {
     a6Busy = true;
     const s = stage.getBoundingClientRect().height / 955;
     a6Sc.classList.add('is-open');
-    await glide(a6Sc, 230 * s, 1100);
-    await new Promise(r => setTimeout(r, 450));
-    await glide(a6Sc, 0, 950);
+    await glide(a6Sc, 929 * s, 1300);
     a6Busy = false;
   };
   document.addEventListener('click', (e) => {
@@ -1031,9 +1019,7 @@ document.querySelectorAll('a[type="button"]').forEach(a => {
     a7Busy = true;
     const s = stage.getBoundingClientRect().height / 955;
     a7Sc.classList.add('is-open');
-    await glide(a7Sc, 230 * s, 1100);
-    await new Promise(r => setTimeout(r, 450));
-    await glide(a7Sc, 0, 950);
+    await glide(a7Sc, 929 * s, 1300);
     a7Busy = false;
   };
   document.addEventListener('click', (e) => {
@@ -1056,9 +1042,7 @@ document.querySelectorAll('a[type="button"]').forEach(a => {
     a8Busy = true;
     const s = stage.getBoundingClientRect().height / 955;
     a8Sc.classList.add('is-open');
-    await glide(a8Sc, 230 * s, 1100);
-    await new Promise(r => setTimeout(r, 450));
-    await glide(a8Sc, 0, 950);
+    await glide(a8Sc, 929 * s, 1300);
     a8Busy = false;
   };
   document.addEventListener('click', (e) => {
@@ -1081,9 +1065,7 @@ document.querySelectorAll('a[type="button"]').forEach(a => {
     a9Busy = true;
     const s = stage.getBoundingClientRect().height / 955;
     a9Sc.classList.add('is-open');
-    await glide(a9Sc, 230 * s, 1100);
-    await new Promise(r => setTimeout(r, 450));
-    await glide(a9Sc, 0, 950);
+    await glide(a9Sc, 929 * s, 1300);
     a9Busy = false;
   };
   document.addEventListener('click', (e) => {
@@ -1106,9 +1088,7 @@ document.querySelectorAll('a[type="button"]').forEach(a => {
     a10Busy = true;
     const s = stage.getBoundingClientRect().height / 955;
     a10Sc.classList.add('is-open');
-    await glide(a10Sc, 230 * s, 1100);
-    await new Promise(r => setTimeout(r, 450));
-    await glide(a10Sc, 0, 950);
+    await glide(a10Sc, 929 * s, 1300);
     a10Busy = false;
   };
   document.addEventListener('click', (e) => {
