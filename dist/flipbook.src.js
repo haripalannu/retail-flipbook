@@ -6,7 +6,7 @@ document.querySelectorAll('a[type="button"]').forEach(a => {
     b.setAttribute(name, value);
   });
   b.type = 'button';
-  b.classList.remove('w-inline-block');
+  b.classList.remove('w-inline-block', 'w-button');
   while (a.firstChild) b.appendChild(a.firstChild);
   a.replaceWith(b);
 });

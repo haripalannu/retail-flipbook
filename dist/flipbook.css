@@ -1,3 +1,5 @@
+/* Reset Webflow default button look on the flipbook buttons */
+.w-button { background: none; color: inherit; border: 0; padding: 0; border-radius: 0; line-height: inherit; }
 
 @font-face { font-family: 'Inter Tight'; src: url('fonts/InterTight-variable.woff2') format('woff2'); font-weight: 100 900; font-style: normal; }
 @font-face { font-family: 'Source Code Pro'; src: url('fonts/SourceCodePro-variable.woff2') format('woff2'); font-weight: 100 900; font-style: normal; }
